@@ -1,0 +1,64 @@
+.description-photo {
+  height: 60vh;
+  border-radius: var(--global-radius);
+  box-shadow: var(--global-shadow);
+}
+
+.opis-icon {
+  height: 50px;
+  width: 50px;
+  margin-bottom: 20px;
+}
+
+.opinion-stars > img {
+  height: 1.5em;
+}
+
+.formIcon {
+  height: 1em;
+}
+
+.gtg-image-div {
+  background-size: cover;
+
+  width: 100%;
+  border-radius: 12px;
+
+  aspect-ratio: 1 / 1;
+  transition: transform 0.3s ease;
+  box-shadow: var(--light-shadow);
+}
+
+.gtg-image-div:hover {
+  transform: scale(1.01); /* Powiększenie o 5% */
+}
+
+.gtg-image-div.bigger {
+  aspect-ratio: 5 / 3;
+}
+
+.gtg-click-image {
+  background-color: rgba(0, 0, 0, 0.55);
+  background-blend-mode: darken;
+  cursor: pointer;
+}
+
+.floating_number {
+  position: relative;
+  color: white;
+
+  height: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.footer-icon {
+  height: 1.1em;
+}
+
+.go-back-icon {
+  height: 40px;
+  width: 40px;
+}

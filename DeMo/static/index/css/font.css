@@ -1,0 +1,78 @@
+* {
+  font-family: "Inter", serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.hello-light,
+.hello-bold {
+  text-shadow: var(--light-shadow);
+}
+
+.hello-light {
+  font-size: 4rem;
+  font-weight: 100;
+}
+
+.hello-bold {
+  font-size: 4.5rem;
+  font-weight: 500;
+}
+
+.button-hello {
+  font-size: 1.75rem;
+  font-weight: 200;
+}
+
+.sendMessage {
+  font-size: 1.25rem;
+  font-weight: 200;
+}
+
+.description-title {
+  font-size: 4rem;
+  font-weight: 600;
+}
+
+.description {
+  font-size: 1.5rem;
+  font-weight: 300;
+  min-width: 200px;
+}
+
+.opis-title {
+  color: var(--primary-color);
+  text-align: left;
+  font-size: 1.75rem;
+  font-weight: 400;
+}
+
+.opis-opis {
+  color: var(--primary-color);
+  font-size: 1.5rem;
+  font-weight: 200;
+  min-width: 100px;
+}
+
+.opinia > div {
+  color: var(--primary-color);
+}
+
+.footer > * {
+  color: var(--primary-color);
+}
+
+.footer-bold {
+  font-size: 4.5rem;
+  font-weight: 700;
+}
+
+.second-column > * {
+  font-weight: 400;
+}
+
+.footer-title {
+  font-size: 1.2rem;
+  font-weight: 500;
+}

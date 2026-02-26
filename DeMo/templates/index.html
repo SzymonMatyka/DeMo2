@@ -1,0 +1,399 @@
+{% load static %}
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DeMo</title>
+    <link rel="stylesheet" href="{% static 'index/css/index.css' %}" />
+    <link rel="stylesheet" href="{% static 'index/css/button.css' %}" />
+    <link rel="stylesheet" href="{% static 'index/css/global_variables.css' %}"/>
+    <link rel="stylesheet" href="{% static 'index/css/images.css' %}" />
+    <link rel="icon" href="{% static 'index/img/icons/bob_the_builder.png' %}" type="image/x-icon" />
+    <link rel="stylesheet" href="{% static 'index/css/font.css' %}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <div class="hello-section background-kitchen">
+      <button class="button-hello" onclick="scrollToForm()">
+        Wyślij wiadomość
+      </button>
+      <div class="hello-text-light">
+        <div class="hello-light">Szybko.</div>
+        <div class="hello-light">Elegancko.</div>
+        <div class="hello-bold">Profesjonalnie.</div>
+      </div>
+    </div>
+
+    <div class="description_card">
+      <div class="section-description">
+        <div class="description-everything">
+          <div class="description-title description-title">
+            Łazienki, toalety
+          </div>
+          <hr style="width: 50%; margin-left: 0" />
+          <div class="description">
+            Bacon ipsum dolor amet chuck drumstick capicola chicken sausage
+            short ribs pork landjaeger tongue meatloaf. Meatloaf salami brisket
+            andouille, beef ribs pancetta ball tip chuck sirloin fatback filet
+            mignon. Tail ball tip kevin flank alcatra. Shoulder leberkas shankle
+            jowl bacon. Venison pork loin meatball pancetta frankfurter sausage
+            turducken ribeye. Chuck short ribs porchetta, fatback prosciutto
+            jerky
+          </div>
+        </div>
+        <img
+          class="description-photo"
+          src="{% static 'index/img/lazienka2.jpg' %}"
+        />
+      </div>
+    </div>
+
+    <div class="description_card">
+      <div class="section-description reversed">
+        <div class="description-everything">
+          <div class="description-title description-title">
+            Pomieszczenia gospodarcze
+          </div>
+          <hr style="width: 50%; margin-left: 0" />
+          <div class="description">
+            Bacon ipsum dolor amet chuck drumstick capicola chicken sausage
+            short ribs pork landjaeger tongue meatloaf. Meatloaf salami brisket
+            andouille, beef ribs pancetta ball tip chuck sirloin fatback filet
+            mignon. Tail ball tip kevin flank alcatra. Shoulder leberkas shankle
+            jowl bacon. Venison pork loin meatball pancetta frankfurter sausage
+            turducken ribeye. Chuck short ribs porchetta, fatback prosciutto
+            jerky
+          </div>
+        </div>
+        <img
+          class="description-photo"
+          src="{% static 'index/img/lazienka3.jpg' %}"
+        />
+      </div>
+    </div>
+
+    <div class="section-trzy-opisy">
+      <div class="opis-blok">
+        <img
+          class="opis-icon"
+          src="{% static 'index/img/icons/money_calculator.png' %}"
+          alt="Sample Image"
+        />
+        <div class="opis-title">Doradztwo i wycena</div>
+        <div class="opis-opis">
+          Udzielamy wszelkich informacji potrzebnych do wyboru materiału oraz
+          wykonania oraz wykonania zlecenia
+        </div>
+      </div>
+
+      <div class="opis-blok">
+        <img
+          class="opis-icon"
+          src="{% static 'index/img/icons/bus.png' %}"
+          alt="Sample Image"
+        />
+        <div class="opis-title">Bacon ipsum dolor</div>
+        <div class="opis-opis">
+          Prosciutto jowl capicola tail shankle meatloaf pig ribeye ham.
+          Kielbasa landjaeger shankle doner flank, tongue short ribs
+        </div>
+      </div>
+
+      <div class="opis-blok">
+        <img
+          class="opis-icon"
+          src="{% static 'index/img/icons/certificate.png' %}"
+          alt="Sample Image"
+        />
+        <div class="opis-title">Sprawdzona firma</div>
+        <div class="opis-opis">
+          Jesteśmy na rynku od ponad 20 lat. Posiadamy szeroką ofertę usług,
+          własny transport oraz bogate doświadczenie dzięki niezliczonym
+          realizacjom
+        </div>
+      </div>
+    </div>
+
+    <div class="go-to-gallery-section">
+      {% if gallery_images %}
+        <div class="gtg-row">
+          {% for image in gallery_images|slice:":2" %}
+            <div
+              class="gtg-image-div bigger"
+              style="background-image: url('{{ image.image.url }}')"
+            ></div>
+          {% endfor %}
+        </div>
+        <div class="gtg-row">
+          {% for image in gallery_images|slice:"2:5" %}
+            <div
+              class="gtg-image-div"
+              style="background-image: url('{{ image.image.url }}')"
+            ></div>
+          {% endfor %}
+          {% if gallery_images|length > 5 %}
+            <div
+              class="gtg-image-div gtg-click-image blurred-image-container"
+              onclick="window.location.href='{% url 'gallery_view' %}'"
+            >
+              <div class="blurred-background" style="background-image: url('{{ gallery_images.5.image.url }}')"></div>
+              {% if gallery_remaining_count > 0 %}
+                <div class="floating_number" style="font-size: 2rem; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); position: relative; z-index: 2;">+{{ gallery_remaining_count }}</div>
+              {% endif %}
+            </div>
+          {% elif gallery_images|length == 5 %}
+            <div
+              class="gtg-image-div gtg-click-image"
+              onclick="window.location.href='{% url 'gallery_view' %}'"
+            >
+            </div>
+          {% endif %}
+        </div>
+      {% else %}
+        <div class="gtg-row">
+          <div class="gtg-image-div bigger" style="background: #f0f0f0;"></div>
+          <div class="gtg-image-div bigger" style="background: #f0f0f0;"></div>
+        </div>
+        <div class="gtg-row">
+          <div class="gtg-image-div" style="background: #f0f0f0;"></div>
+          <div class="gtg-image-div" style="background: #f0f0f0;"></div>
+          <div class="gtg-image-div gtg-click-image" onclick="window.location.href='{% url 'gallery_view' %}'"></div>
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="section-formularz" id="sekcja-formularz">
+            <!-- Popup for success message -->
+            <div id="success-popup" class="success-popup" style="display: none;">
+                <div class="popup-content">
+                    <span class="popup-message">Dziękujemy! Twoja wiadomość została wysłana.</span>
+                </div>
+            </div>
+
+            <!-- Error messages (stay visible) -->
+            {% if messages %}
+                <div class="messages" style="margin-bottom: 20px;">
+                    {% for message in messages %}
+                        {% if message.tags == 'error' %}
+                            <div class="alert alert-{{ message.tags }}" style="padding: 15px; margin-bottom: 10px; border-radius: 5px; background-color: #f8d7da; color: #721c24;">
+                                {{ message }}
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% if user_form.errors or message_form.errors %}
+                <div class="form-errors" style="margin-bottom: 20px; padding: 15px; background-color: #f8d7da; color: #721c24; border-radius: 5px;">
+                    {% for field in user_form %}
+                        {% for error in field.errors %}
+                            <div class="error">{{ error }}</div>
+                        {% endfor %}
+                    {% endfor %}
+                    {% for error in user_form.non_field_errors %}
+                        <div class="error">{{ error }}</div>
+                    {% endfor %}
+                    {% for field in message_form %}
+                        {% for error in field.errors %}
+                            <div class="error">{{ error }}</div>
+                        {% endfor %}
+                    {% endfor %}
+                    {% for error in message_form.non_field_errors %}
+                        <div class="error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <form method="POST">
+              {% csrf_token %}
+              <div class="formularz-first-row">
+                  <div class="input">
+                      <label>IMIE:</label>
+                      {{ user_form.first_name }}
+                      <img class="formIcon" src="{% static 'index/img/icons/user.png' %}" alt="Ikona użytkownika" />
+                  </div>
+                  <div class="input">
+                      <label>NAZWISKO:</label>
+                      {{ user_form.last_name }}
+                      <img class="formIcon" src="{% static 'index/img/icons/user.png' %}" alt="Ikona użytkownika" />
+                  </div>
+                  <div class="input">
+                      <label>TELEFON:</label>
+                      {{ user_form.phone_number }}
+                      <img class="formIcon" src="{% static 'index/img/icons/phone.png' %}" alt="Ikona telefonu" />
+                  </div>
+                  <div class="input">
+                      <label>EMAIL:</label>
+                      {{ user_form.email }}
+                      <img class="formIcon" src="{% static 'index/img/icons/email.png' %}" alt="Ikona e-maila" />
+                  </div>
+              </div>
+
+              <div class="formularz-second-row">
+                  <div class="input">
+                      {{ message_form }}
+                      <img class="textAreaFormIcon" src="{% static 'index/img/icons/write.png' %}" alt="Ikona wiadomości" />
+                  </div>
+              </div>
+              <br>
+              <button type="submit" class="sendMessage">Wyślij wiadomość</button>
+            </form>
+    </div>
+
+
+    <div class="footer">
+      <div class="first-column footer-bold">DeMo</div>
+            <div class="second-column">
+              <div class="footer-title">Dane kontakowe</div>
+              <div class="footer-subelement">
+                <img
+                  class="footer-icon"
+                  src="{% static 'index/img/icons/email.png' %}"
+                />dariuszRemonty@gmail.com
+              </div>
+              <div class="footer-subelement">
+                <img
+                  class="footer-icon"
+                  src="{% static 'index/img/icons/phone.png' %}"
+                />+48 123 457 321
+              </div>
+              <div class="footer-subelement">
+                <img
+                  class="footer-icon"
+                  src="{% static 'index/img/icons/location.png' %}"
+                />Rzeszów, Słocina
+              </div>
+            </div>
+            <div class="third-column">
+              <div class="footer-title">Znajdź nas</div>
+              <a
+                class="footer-subelement"
+                href="https://www.facebook.com/profile.php?id=61561721717591"
+                style="
+                  cursor: pointer;
+                  text-decoration: none;
+                  color: var(--primary-color);
+                "
+              >
+                <img
+                  class="footer-icon"
+                  src="{% static 'index/img/icons/facebook.png' %}"
+                />Facebook
+              </a>
+      </div>
+    </div>
+
+    <style>
+      /* Success Popup Styles */
+      .success-popup {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 10000;
+        animation: popupFadeIn 0.3s ease-in;
+      }
+
+      .popup-content {
+        background-color: #d4edda;
+        color: #155724;
+        padding: 20px 40px;
+        border-radius: 10px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        border: 2px solid #c3e6cb;
+        font-size: 18px;
+        font-weight: 500;
+        text-align: center;
+        min-width: 300px;
+      }
+
+      @keyframes popupFadeIn {
+        from {
+          opacity: 0;
+          transform: translate(-50%, -50%) scale(0.8);
+        }
+        to {
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(1);
+        }
+      }
+
+      @keyframes popupFadeOut {
+        from {
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(1);
+        }
+        to {
+          opacity: 0;
+          transform: translate(-50%, -50%) scale(0.8);
+        }
+      }
+
+      .success-popup.fade-out {
+        animation: popupFadeOut 0.3s ease-out forwards;
+      }
+
+      /* Blurred image style - only blur the background, not the text */
+      .blurred-image-container {
+        position: relative;
+        overflow: hidden;
+      }
+      .blurred-image-container .blurred-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        filter: blur(5px);
+        z-index: 1;
+      }
+      .blurred-image-container .floating_number {
+        filter: none !important;
+      }
+    </style>
+
+    <script>
+       function scrollToForm() {
+          document.getElementById('sekcja-formularz').scrollIntoView({ behavior: 'smooth' });
+       }
+
+       // Show success popup if success parameter is in URL
+       window.addEventListener('DOMContentLoaded', function() {
+         const urlParams = new URLSearchParams(window.location.search);
+         if (urlParams.get('success') === '1') {
+           const popup = document.getElementById('success-popup');
+           if (popup) {
+             popup.style.display = 'block';
+             
+             // Remove success parameter from URL without reload
+             const newUrl = window.location.pathname;
+             window.history.replaceState({}, document.title, newUrl);
+             
+             // Reset form fields
+             const form = document.querySelector('form');
+             if (form) {
+               form.reset();
+             }
+             
+             // Hide popup after 3 seconds
+             setTimeout(function() {
+               popup.classList.add('fade-out');
+               setTimeout(function() {
+                 popup.style.display = 'none';
+                 popup.classList.remove('fade-out');
+               }, 300);
+             }, 3000);
+           }
+         }
+       });
+    </script>
+  </body>
+</html>

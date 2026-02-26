@@ -1,0 +1,9 @@
+:root {
+  --primary-color: #fdfeff;
+  --secondary-color: #1b1b1b;
+  --accent-color1: #797067;
+  --accent-color2: #4f6642;
+  --global-radius: 12px;
+  --global-shadow: 0px 12px 15px rgba(0, 0, 0, 0.3);
+  --light-shadow: 0px 5px 15px rgba(0, 0, 0, 0.3);
+}

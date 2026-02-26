@@ -1,0 +1,41 @@
+{% load static %}
+
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista wiadomości</title>
+    <link rel="stylesheet" href="{% static 'admin_interface/admin_main.css' %}">
+</head>
+<body>
+
+<h1>Wiadomości użytkowników</h1>
+
+<div style="margin-bottom: 20px; padding: 15px; background: #f8f9fa; border-radius: 4px;">
+    <a href="{% url 'gallery_manage' %}" style="margin-right: 15px; color: #007bff; text-decoration: none; font-weight: bold;">
+        📷 Zarządzaj galerią
+    </a>
+    <a href="{% url 'gallery_view' %}" target="_blank" style="margin-right: 15px; color: #007bff; text-decoration: none;">
+        Zobacz galerię
+    </a>
+    <a href="{% url 'logout' %}" style="color: #dc3545; text-decoration: none;">
+        Wyloguj
+    </a>
+</div>
+
+<div class="users">
+    {% for user in users %}
+        <form action="{% url 'message_list' user.id %}" method="POST">
+            {% csrf_token %}
+            <button type="submit" class="user-button">
+                <span class="user-name">{{ user.first_name }} {{ user.last_name }}</span><br>
+                <span class="user-details">{{ user.email }} | {{ user.phone_number }}</span>
+            </button>
+        </form>
+    {% empty %}
+        <p>Brak wiadomości w bazie.</p>
+    {% endfor %}
+</div>
+
+</body>
+</html>

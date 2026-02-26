@@ -1,0 +1,89 @@
+/* Prevent horizontal scrolling on gallery page */
+html {
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100vw;
+}
+
+body {
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100vw;
+  margin: 0;
+  padding: 0;
+}
+
+.gallery-container {
+  min-width: 70%;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-auto-rows: auto;
+  grid-auto-flow: row;
+  place-content: center;
+  justify-items: stretch;
+  align-items: center; /* center items in row so shorter cards align with taller ones vertically */
+  padding: 50px clamp(10px, 2vw, 20px) 150px clamp(10px, 2vw, 20px);
+  gap: 10px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+/* Responsive column count based on viewport */
+@media (max-width: 600px) {
+  .gallery-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  .gallery-container {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1200px) {
+  .gallery-container {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1201px) {
+  .gallery-container {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    max-width: min(1400px, 100%);
+  }
+}
+
+.gallery-column {
+  display: flex;
+  flex-direction: column;
+  width: 25vw;
+  gap: 10px;
+  height: fit-content;
+}
+
+.gallery-image-div {
+  background-size: contain;
+  background-position: 50% 50%; /* vertically and horizontally center the image */
+  background-repeat: no-repeat;
+  background-color: #f5f5f5;
+  border-radius: 10px;
+  transition: transform 0.3s ease;
+  box-shadow: var(--light-shadow);
+  /* Grid span and aspect ratio set inline from model */
+  /* Each image maintains its original proportions and size */
+  /* contain ensures full image is visible without cropping */
+  max-width: 100%;
+  width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+  /* Ensure images don't exceed their grid cell */
+  min-width: 0;
+}
+
+.gallery-image-div:hover {
+  transform: scale(1.01); /* Powiększenie o 5% */
+}

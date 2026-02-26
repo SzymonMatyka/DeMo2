@@ -1,0 +1,32 @@
+{% load static %}
+
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat z: {{ user.first_name }} {{ user.last_name }} </title>
+    <link rel="stylesheet" href="{% static 'admin_interface/admin_chat.css' %}">
+</head>
+<body>
+
+<h1>Wiadomości użytkownika: {{ user.first_name }} {{ user.last_name }}</h1>
+<h2> {{ user.email }} | {{ user.phone_number }}</h2>
+
+<div class="messages">
+    {% for message in messages %}
+        <div class="message-timestamp">
+            <small>{{ message.created_at|date:"d.m.Y H:i" }}</small>
+        </div>
+        <div class="message">
+            <div class="message-content">
+                <p>{{ message.content }}</p>
+
+            </div>
+        </div>
+    {% empty %}
+        <p>Brak wiadomości w bazie.</p>
+    {% endfor %}
+</div>
+
+</body>
+</html>

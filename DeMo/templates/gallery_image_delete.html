@@ -1,0 +1,32 @@
+{% load static %}
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuń zdjęcie - DeMo</title>
+    <link rel="stylesheet" href="{% static 'admin_interface/admin_main.css' %}">
+</head>
+<body>
+    <div style="max-width: 600px; margin: 50px auto; padding: 20px;">
+        <h1>Usuń zdjęcie</h1>
+        <p>Czy na pewno chcesz usunąć to zdjęcie?</p>
+        
+        {% if image.image %}
+            <img src="{{ image.image.url }}" style="max-width: 100%; height: auto; margin: 20px 0;">
+        {% endif %}
+        
+        <p><strong>Tytuł:</strong> {{ image.title|default:"Bez tytułu" }}</p>
+        
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit" style="background-color: #dc3545; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer;">
+                Tak, usuń
+            </button>
+            <a href="{% url 'gallery_manage' %}" style="margin-left: 10px; padding: 10px 20px; background-color: #6c757d; color: white; text-decoration: none; border-radius: 4px; display: inline-block;">
+                Anuluj
+            </a>
+        </form>
+    </div>
+</body>
+</html>
+

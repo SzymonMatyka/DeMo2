@@ -1,0 +1,202 @@
+html {
+  scroll-snap-type: y proximity;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0px;
+  background-color: var(--primary-color);
+}
+
+.description_card,
+.hello-section,
+.section-opinions,
+.section-formularz,
+.go-to-gallery-section {
+  scroll-snap-align: start;
+}
+
+.hello-section {
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+  box-sizing: border-box;
+  padding: 50px;
+}
+
+.hello-image {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.sekcja {
+  background-color: aqua;
+}
+
+.hello-text-light {
+  position: absolute;
+  top: 10%;
+  left: 10%;
+  color: var(--primary-color);
+}
+
+.hello-text-bold {
+  font-weight: bold;
+}
+
+.description_card {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0px 10%;
+}
+
+.section-description {
+  display: flex;
+  justify-content: space-around;
+  padding: 80px 0px;
+}
+
+.section-description.reversed {
+  flex-direction: row-reverse;
+}
+
+.description-everything {
+  margin-top: 40px;
+  width: 30%;
+}
+
+.background-kitchen {
+  background-position: 10% 35%;
+  background-attachment: fixed;
+
+  background-size: cover;
+  background-image: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.2)),
+    url("../img/retusz_kuchnia.jpg");
+}
+
+.section-trzy-opisy {
+  display: flex;
+  justify-content: space-around;
+
+  background-color: var(--accent-color1);
+
+  box-sizing: border-box;
+  padding: 70px;
+
+  box-shadow: var(--light-shadow);
+}
+
+.opis-blok {
+  display: flex;
+  flex-direction: column;
+  max-width: 15%;
+  gap: 5px;
+}
+
+
+.section-formularz {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.formularz-first-row {
+  display: flex;
+  gap: 80px;
+  flex-wrap: wrap;
+}
+
+.input {
+  position: relative;
+  flex: 1;
+  min-width: 200px;
+}
+
+.input input,
+.input textarea {
+  width: 100%;
+  padding: 0.5rem 2rem 0.5rem 1rem;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+.input .formIcon,
+.textAreaFormIcon {
+  position: absolute;
+  top: 50%;
+  right: 55px;
+  transform: translate(200%, -10%);
+  width: 1.5rem;
+  height: 1.5rem;
+  pointer-events: none;
+}
+
+.textAreaFormIcon {
+  top: 0%;
+  transform: translate(200%, 120%);
+}
+
+label {
+  font-size: 0.875rem;
+  margin-bottom: 0.25rem;
+  display: block;
+}
+
+input:user-invalid,
+textarea:user-invalid {
+  border: 2px solid red;
+}
+
+input:user-valid,
+textarea:user-valid {
+  border: 2px solid green;
+}
+
+.input textarea {
+  resize: none;
+  height: 300px;
+}
+
+.formularz-second-row {
+  margin-top: 30px;
+}
+
+.go-to-gallery-section {
+  display: flex;
+  justify-content: center;
+  height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  gap: 10px;
+}
+
+.gtg-row {
+  display: flex;
+  gap: 10px;
+  width: 70%;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  padding: 48px;
+  background-color: var(--accent-color1);
+}
+
+.footer-title {
+  margin-bottom: 8px;
+}
+
+.footer-subelement {
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}

@@ -1,0 +1,67 @@
+.button-hello {
+  padding: 20px;
+  width: 40%;
+  box-sizing: border-box;
+  background-color: transparent;
+  border: solid 0.15rem var(--accent-color1);
+  position: absolute;
+
+  top: 85%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  color: var(--primary-color);
+
+  box-shadow: var(--light-shadow);
+
+  cursor: pointer;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+
+  backdrop-filter: blur(1.5px);
+}
+
+.button-hello:hover {
+  transform: translate(-50%, -50%) scale(1.05);
+}
+
+.button-hello:active {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.sendMessage {
+  padding: 20px;
+  width: 100%;
+
+  color: var(--primary-color);
+  background-color: var(--accent-color2);
+  box-shadow: var(--light-shadow);
+
+  border: none;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.sendMessage:hover {
+  transform: scale(1.02);
+}
+
+.sendMessage:active {
+  transform: scale(1);
+}
+
+.go-back-button {
+  position: absolute;
+  right: 0;
+  top: 0;
+  margin: 30px;
+  border-radius: 8px;
+  background-color: transparent;
+  padding: 10px;
+  box-sizing: border-box;
+  border: none;
+  cursor: pointer;
+}
+
+.go-back-button:hover {
+  background-color: rgba(121, 112, 103, 0.1);
+}
